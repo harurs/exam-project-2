@@ -1,0 +1,10 @@
+node_modules
+public
+.git
+.env
+npm-debug.log*
+Dockerfile
+.dockerignore
+README.md
+docs
+lalka.txt

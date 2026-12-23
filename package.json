@@ -1,7 +1,7 @@
 {
   "name": "fitnesclub",
   "version": "1.0.0",
-  "description": "Фитнес-клуб: панель управления тренировками (Express, Tailwind CSS, Firebase)",
+  "description": "фитнес клуб",
   "main": "server.js",
   "type": "commonjs",
   "scripts": {

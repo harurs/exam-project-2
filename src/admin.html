@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>АДМИНКА</title>
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="./css/input.css" />
+  <script type="module" src="./js/trainings.js"></script>
+</head>
+
+<body class="min-h-screen bg-bg font-main text-text">
+  <div class="mx-auto flex min-h-screen max-w-7xl flex-col gap-6 p-4 sm:p-6 md:flex-row">
+
+    <aside
+      class="flex shrink-0 items-center justify-between gap-3 rounded-xl border border-gray-300 bg-surface p-4 md:sticky md:top-6 md:flex md:h-[calc(100vh-3rem)] md:w-60 md:flex-col md:items-stretch">
+      <p class="hidden text-sm font-bold uppercase tracking-wide text-text/60 md:block">Меню</p>
+      <nav aria-label="Разделы" class="min-w-0 md:mt-2">
+        <a href="./admin.html" aria-current="page"
+          class="flex h-11 items-center justify-center rounded-lg bg-primary px-4 text-sm font-semibold text-surface md:justify-start">
+          Тренировки
+        </a>
+      </nav>
+      <button
+        class="h-11 shrink-0 rounded-lg border border-gray-300 px-4 text-sm font-semibold cursor-pointer hover:bg-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60 md:mt-auto"
+        type="button" id="logout-btn">
+        Выйти
+      </button>
+    </aside>
+
+    <main class="flex min-w-0 flex-1 flex-col gap-6">
+
+      <header class="flex items-center justify-between gap-4 rounded-xl border border-gray-300 bg-surface p-6">
+        <h1 class="flex items-center gap-3 text-2xl font-bold">
+          <img class="h-14 w-14 shrink-0" src="./assets/logo.png" alt="" />
+          Фитнес-клуб
+        </h1>
+      </header>
+
+      <section class="rounded-xl border border-gray-300 bg-surface p-6">
+        <h2 class="mb-4 text-lg font-semibold">Форма добавления данных</h2>
+        <form class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5 lg:items-end" id="training-form">
+          <div class="flex flex-col gap-1">
+            <label class="text-sm font-semibold" for="name">Название</label>
+            <input
+              class="w-full h-11 px-3 bg-surface border border-gray-300 rounded-lg
+                     focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent
+                     user-invalid:border-danger"
+              type="text" id="name" name="name" placeholder="Тренировка" maxlength="100" required />
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label class="text-sm font-semibold" for="trainer">Тренер</label>
+            <input
+              class="w-full h-11 px-3 bg-surface border border-gray-300 rounded-lg
+                     focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent
+                     user-invalid:border-danger"
+              type="text" id="trainer" name="trainer" placeholder="Иванов И.И." maxlength="100" required />
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label class="text-sm font-semibold" for="day">День недели</label>
+            <select
+              class="w-full h-11 px-3 bg-surface border border-gray-300 rounded-lg
+                     focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              id="day" name="day" required>
+              <option value="Понедельник">Понедельник</option>
+              <option value="Вторник">Вторник</option>
+              <option value="Среда">Среда</option>
+              <option value="Четверг">Четверг</option>
+              <option value="Пятница">Пятница</option>
+              <option value="Суббота">Суббота</option>
+              <option value="Воскресенье">Воскресенье</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label class="text-sm font-semibold" for="duration">Длительность (мин)</label>
+            <input
+              class="w-full h-11 px-3 bg-surface border border-gray-300 rounded-lg
+                     focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent
+                     user-invalid:border-danger"
+              type="number" id="duration" name="duration" placeholder="60" min="1" max="600" step="1" required />
+          </div>
+
+          <button
+            class="w-full h-11 px-4 text-sm font-semibold uppercase text-surface bg-primary rounded-lg cursor-pointer hover:brightness-90 disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            type="submit">
+            Добавить
+          </button>
+        </form>
+
+        <p class="hidden mt-4 px-3 py-2 text-sm font-semibold text-danger bg-danger/10 border border-danger rounded-lg"
+          id="trainings-message" role="alert"></p>
+      </section>
+
+      <section class="rounded-xl border border-gray-300 bg-surface">
+        <h2 class="p-6 pb-4 text-lg font-semibold">Таблица данных</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[42rem] text-left border-collapse">
+            <thead>
+              <tr class="border-y border-gray-300 text-sm font-semibold bg-bg/60">
+                <th class="py-3 px-4">Название</th>
+                <th class="py-3 px-4">Тренер</th>
+                <th class="py-3 px-4">День недели</th>
+                <th class="py-3 px-4">Длительность (мин)</th>
+                <th class="py-3 px-4 text-right">Действия</th>
+              </tr>
+            </thead>
+            <tbody id="trainings-tbody" class="divide-y divide-gray-200 text-sm"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+
+</html>

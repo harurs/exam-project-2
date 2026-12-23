@@ -25,8 +25,5 @@ if (firebaseReady) {
   auth = getAuth(app);
   db = getFirestore(app);
 } else {
-  console.error(
-    `Firebase не настроен. Не заданы переменные: ${missingKeys.join(', ')}. ` +
-      'Заполните .env по образцу .env.example и пересоберите проект (npm run build).',
-  );
+  console.error(`Firebase не настроен: ${missingKeys.join(', ')}`);
 }
